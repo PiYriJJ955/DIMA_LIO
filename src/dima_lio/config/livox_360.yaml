@@ -1,0 +1,75 @@
+/**:
+  ros__parameters:
+    lio.map.save_map: true
+    lio.map.if_filter: true
+    lio.map.save_map_dir: "map"
+    lio.map.map_name: "map.pcd"
+    lio.map.ds_size: 0.25
+    lio.map.save_interval: 500
+
+    lio.ros.lidar_topic: "/livox/lidar"
+    lio.ros.imu_topic: "/livox/imu"
+
+    lio.sensor.lidar_type: 1
+    lio.sensor.blind: 3.0
+    lio.sensor.maxrange: 60.0
+    lio.sensor.filter_rate: 3
+    lio.sensor.enable_downsample: true
+    lio.sensor.voxel_fliter_size: 0.5
+    lio.sensor.gravity_norm: 9.7946
+    lio.sensor.imu_type: 1
+    lio.sensor.imu_na: 0.1
+    lio.sensor.imu_ng: 0.1
+    lio.sensor.imu_nba: 0.0001
+    lio.sensor.imu_nbg: 0.0001
+
+    # Input cloud is already merged in base_link. The IMU is the MID360 at
+    # 192.168.1.123: xyz=(0.402, 0, 0.110) m, pitch=23.5 deg in base_link.
+    # T_imu_base maps the merged cloud into IMU: p_imu = R * p_base + t.
+    # Layout: translation (metres), then three COLUMNS of R (pitch -23.5 deg).
+    lio.extrinsic.lidar_imu: [-0.324795752, 0.0, -0.261173734,
+                              0.917060074, 0.0, 0.398749069,
+                              0.0,         1.0, 0.0,
+                             -0.398749069, 0.0, 0.917060074]
+    lio.extrinsic.odom_robo: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+    lio.hash_map.hash_capacity: 2000000
+    lio.hash_map.vox_resolution: 0.5
+
+    lio.kf.kf_type: 0
+    lio.kf.kf_max_iterations: 4
+    lio.kf.kf_align_gravity: true
+    lio.kf.kf_quit_eps: 0.001
+
+    lio.output.robot: true
+    lio.output.plan_env_world: false
+    lio.output.plan_env_body: false
+    lio.output.ml_map: false
+    lio.output.planner: false
+    lio.output.map: true
+    lio.output.dense: true
+    lio.output.pub_step: 1
+
+    # Optional synchronized local-cloud/pose output for the GLIM backend.
+    lio.backend.enable: false
+    lio.backend.frame_step: 1
+    lio.backend.voxel_size: 0.0
+
+    lio.eva.timer: true
+
+    # Let the local voxel map grow with live scans during relocation, like
+    # the mapping mode. The frozen 8-30 map has systematic bias against the
+    # current environment (moved equipment, new clutter); stationary ESKF
+    # states (z, attitude) are unobservable and this bias drives them into
+    # the burst/collapse divergence. Growing the map eliminates the bias.
+    lio.relocation.update_map: false
+    # 25m scan range + 3m parking tolerance; leave overlap margin.
+    lio.relocation.submap_radius: 30.0
+
+    # Self-recovery: when tracking stays DEGRADED this long (seconds), re-run
+    # the global NDT+ICP localization from the last good pose instead of
+    # dead-reckoning a diverged filter forever. reinit_min_interval_s spaces
+    # out repeated recovery attempts.
+    lio.relocation.auto_reinit: true
+    lio.relocation.reinit_degraded_s: 3.0
+    lio.relocation.reinit_min_interval_s: 15.0

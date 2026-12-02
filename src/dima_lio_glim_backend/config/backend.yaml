@@ -1,0 +1,60 @@
+dima_lio_glim_backend:
+  ros__parameters:
+    input_topic: "/lio/backend/frame"
+    map_frame: "map"
+    world_frame: "world"
+    publish_tf: true
+    require_tracking_phase: true
+    max_backend_queue: 50
+
+    adapter.min_points: 300
+    adapter.covariance_neighbors: 10
+    adapter.covariance_threads: 2
+
+    keyframe.min_translation: 0.5
+    keyframe.min_rotation_deg: 5.0
+    keyframe.max_interval: 2.0
+    keyframe.min_points: 500
+    keyframe.min_score: 40.0
+    keyframe.min_speed: 0.05
+
+    submap.max_num_keyframes: 20
+    submap.max_num_voxels: 50000
+    submap.target_num_points: 40000
+    submap.voxel_resolution: 0.5
+    optimization_interval_sec: 10
+    odometry.rotation_sigma: 0.03
+    odometry.translation_sigma: 0.15
+
+    loop.enable: true
+    loop.scan_context.num_rings: 20
+    loop.scan_context.num_sectors: 60
+    loop.scan_context.max_radius: 80.0
+    loop.scan_context.lidar_height: 2.0
+    loop.scan_context.exclude_recent: 8
+    loop.scan_context.num_candidates: 5
+    loop.scan_context.search_ratio: 0.1
+    loop.scan_context.distance_threshold: 0.20
+
+    loop.verification.voxel_leaf_size: 0.5
+    loop.verification.max_correspondence_distance: 3.0
+    loop.verification.max_iterations: 64
+    loop.verification.fitness_threshold: 0.30
+    loop.verification.min_inlier_ratio: 0.35
+    loop.verification.max_translation_correction: 8.0
+    loop.verification.max_rotation_correction_deg: 45.0
+    loop.verification.min_points: 200
+    loop.factor.rotation_sigma: 0.08
+    loop.factor.translation_sigma: 0.25
+    loop.factor.robust_kernel_scale: 2.5
+
+    correction.time_constant: 0.5
+    correction.max_translation_jump: 10.0
+    correction.max_rotation_jump_deg: 90.0
+
+    publish.output_period_sec: 0.5
+    publish.map_period_sec: 2.0
+    publish.map_voxel_size: 0.35
+
+    save.output_root: "/home/dimagy/ws/src/DIMA-LIO/backend_maps"
+    save.auto_on_shutdown: true

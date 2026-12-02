@@ -1,0 +1,7 @@
+{
+  "global": {
+    "config_sub_mapping": "config_sub_mapping_passthrough.json",
+    "config_global_mapping": "config_global_mapping_cpu.json",
+    "config_sensors": "config_sensors.json"
+  }
+}
